@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>המקלחון שעיצבתי · MTI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500&display=swap" />
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    (function () {
+      const store = (new URLSearchParams(location.search).get('store') || 'direct').toLowerCase().trim();
+      gtag('js', new Date());
+      gtag('set', { store: store, surface: 'kiosk_phone' });
+      gtag('config', 'G-5WG3WNFEH9');
+      if (location.hostname === 'catalog.mtibath.co.il') {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5WG3WNFEH9';
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --ground: #eef0ee; --surface: #ffffff; --ink: #1b2023; --muted: #687176; --line: #d9ddda;
+      --bronze: #af9572; --bronze-deep: #85704f;
+      --display: "Frank Ruhl Libre", Georgia, serif; --body: "Assistant", "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 16px 16px 40px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 16px; }
+    header img { height: 34px; display: block; }
+    .card { background: var(--surface); border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+    .pic { background: #fff; display: flex; justify-content: center; padding: 18px 18px 0; }
+    .pic img { max-width: 100%; max-height: 52vh; object-fit: contain; }
+    .content { padding: 18px 20px 22px; }
+    .code { color: var(--muted); font-weight: 600; letter-spacing: .05em; font-size: 15px; }
+    h1 { font-family: var(--display); font-weight: 400; font-size: 34px; margin: 2px 0 4px; line-height: 1.1; text-wrap: balance; }
+    .cat { color: var(--bronze-deep); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-variant-numeric: tabular-nums; }
+    td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:first-child { color: var(--muted); width: 40%; }
+    td:last-child { font-weight: 700; }
+    .price { margin-top: 18px; padding: 16px 18px; background: #f6f2ec; border-radius: 16px; }
+    .price .label { color: var(--muted); font-size: 14px; font-weight: 600; }
+    .price .amount { font-family: var(--display); font-size: 40px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .price .install { color: var(--muted); font-size: 14px; }
+    .note { color: var(--muted); font-size: 14px; margin: 16px 4px 0; line-height: 1.5; }
+    .actions { display: grid; gap: 10px; margin-top: 18px; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; border-radius: 999px; font-weight: 700; font-size: 18px; text-decoration: none; }
+    .btn.dark { background: var(--ink); color: #fff; }
+    .btn.light { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
+    .missing { text-align: center; padding: 60px 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header id="brand"></header>
+    <div id="out"></div>
+  </div>
+
+  <script src="../shared/catalog-data.js?v=1"></script>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const enc = p => p.split('/').map(encodeURIComponent).join('/');
+    const money = n => Math.round(n).toLocaleString('he-IL');
+    const showPrices = q.get('price') !== '0';
+    const storeKey = (q.get('store') || '').toLowerCase().trim();
+    const store = storeKey ? (DEFAULT_STORES_MAP[storeKey]
+      ? { name: DEFAULT_STORES_MAP[storeKey].name, logo: DEFAULT_STORES_MAP[storeKey].logo.replace(/^\.\//, '../') }
+      : { name: storeKey.toUpperCase(), logo: `../stores/${storeKey}.png` }) : null;
+
+    document.getElementById('brand').innerHTML =
+      (store ? `<img src="${store.logo}" alt="${esc(store.name)}" onerror="this.remove()" />` : '') +
+      '<img src="../mtilogo.jpg" alt="MTI ISRAEL" />';
+
+    const m = CATALOG_DATA.models.find(x => x.id === q.get('m'));
+    const color = CATALOG_DATA.colors[Number(q.get('c'))];
+    const glass = CATALOG_DATA.glasses[Number(q.get('g'))];
+    const w1 = Number(q.get('w')), w2 = Number(q.get('d') || 0), h = Number(q.get('h'));
+    const nano = q.get('n') === '1';
+
+    if (!m || !color || !glass || !w1 || !h) {
+      document.getElementById('out').innerHTML = '<div class="card missing"><h1>הקישור לא שלם</h1><p>אפשר לחזור לקיוסק בחנות ולסרוק שוב.</p></div>';
+    } else {
+      const [code, ...rest] = m.name.split(' - ');
+      const corner = (showerCategory(m) || {}).isCorner;
+      const rows = [
+        ['מידות', corner ? `${w1} × ${w2} ס"מ, גובה ${h}` : `רוחב ${w1} ס"מ, גובה ${h}`],
+        ['גוון פרזול', color.name],
+        ['זכוכית', glass.name],
+        ['ציפוי ננו', nano ? 'כן' : 'לא']
+      ];
+      let priceHtml = '';
+      if (showPrices) {
+        const price = showerRetailPrice({ model: m, width1: w1, width2: w2, height: h, color, glassCostPerM2: glass.cost, nano: nano ? 150 : 0 });
+        const inst = showerInstall(m, w1, w2, h);
+        priceHtml = `
+          <div class="price">
+            <div class="label">מחיר מחירון (לא כולל מע״מ)</div>
+            <div class="amount">${money(price)} ₪</div>
+            <div class="install">+ התקנה ${money(inst.price)} ₪, משולמת ישירות למתקין</div>
+          </div>`;
+      }
+      const today = new Date().toLocaleDateString('he-IL');
+      const shareText = `המקלחון שעיצבתי: ${code} ${rest.join(' - ')}, ${rows.map(r => r.join(': ')).join(', ')}`;
+      document.getElementById('out').innerHTML = `
+        <div class="card">
+          <div class="pic"><img src="../${enc(`מקלחונים/2D/MTI-${m.id}.jpg`)}" alt="${esc(m.name)}" onerror="this.onerror=null; this.src='../${enc(m.file)}'" /></div>
+          <div class="content">
+            <div class="code">${esc(code)}</div>
+            <h1>${esc(rest.join(' - '))}</h1>
+            <div class="cat">${esc(m.cat)}</div>
+            <table><tbody>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table>
+            ${priceHtml}
+            <div class="actions">
+              <a class="btn dark" id="shareBtn" href="https://wa.me/?text=${encodeURIComponent(shareText + '\n' + location.href)}">שליחה בוואטסאפ</a>
+              <a class="btn light" href="../${store ? `?store=${encodeURIComponent(storeKey)}` : ''}">לקטלוג המלא</a>
+            </div>
+          </div>
+        </div>
+        <p class="note">העיצוב נשמר בקישור הזה. ${store ? `להזמנה ולמדידה פנו ל${esc(store.name)}.` : 'להזמנה ולמדידה פנו לחנות.'}
+          המחיר לפי המחירון הרשמי, נכון ל-${today}.</p>`;
+      try { gtag('event', 'kiosk_phone_open', { model: code, surface: 'kiosk_phone' }); } catch (e) {}
+    }
+  </script>
+</body>
+</html>

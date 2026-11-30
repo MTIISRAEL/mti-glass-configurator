@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#14181a" />
+  <title>MTI · עיצוב מקלחון</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@300;400;500;700&display=swap" />
+  <!-- Google Analytics: אותו נכס כמו הקטלוג, נטען רק באתר עצמו -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    (function () {
+      const store = (new URLSearchParams(location.search).get('store') || 'direct').toLowerCase().trim();
+      gtag('js', new Date());
+      gtag('set', { store: store, surface: 'kiosk' });
+      gtag('config', 'G-5WG3WNFEH9');
+      if (location.hostname === 'catalog.mtibath.co.il') {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5WG3WNFEH9';
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --ground: #eef0ee;      /* אבן בהירה */
+      --surface: #ffffff;
+      --ink: #1b2023;         /* גרפיט */
+      --muted: #687176;
+      --line: #d9ddda;
+      --bronze: #af9572;      /* צבע המותג */
+      --bronze-deep: #85704f;
+      --bronze-soft: #f1ebe2;
+      --night: #14181a;
+      --display: "Frank Ruhl Libre", "David", Georgia, serif;
+      --body: "Assistant", "Segoe UI", Arial, sans-serif;
+      --radius: 18px;
+      --tap: 64px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 18px;
+      overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+      overscroll-behavior: none;
+    }
+    img { -webkit-user-drag: none; user-select: none; }
+    button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+    button:focus-visible { outline: 3px solid var(--bronze); outline-offset: 3px; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .screen { position: fixed; inset: 0; display: none; flex-direction: column; }
+    .screen.on { display: flex; }
+
+    /* ---------- מסך פתיחה ---------- */
+    #attract { background: var(--night); color: #fff; overflow: hidden; cursor: pointer; }
+    .mosaic { position: absolute; inset: -4vh 0; display: flex; gap: 14px; padding: 0 14px; opacity: .78; }
+    .mosaic .col { flex: 1; display: flex; flex-direction: column; gap: 14px; animation: drift 70s linear infinite; }
+    .mosaic .col:nth-child(even) { animation-direction: reverse; animation-duration: 85s; }
+    .mosaic img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; display: block; }
+    @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+    .attract-shade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(20,24,26,.15) 0%, rgba(20,24,26,.55) 45%, rgba(20,24,26,.92) 100%);
+    }
+    .attract-copy {
+      position: relative; margin-top: auto; padding: 0 6vw 9vh; display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
+    }
+    .attract-brand { display: flex; align-items: center; gap: 18px; }
+    .attract-brand .logo-chip { background: #fff; border-radius: 12px; padding: 8px 14px; display: flex; align-items: center; gap: 14px; }
+    .attract-brand img { height: 44px; display: block; }
+    .attract-copy h1 {
+      font-family: var(--display); font-weight: 300; font-size: clamp(48px, 7.2vw, 112px); line-height: .98; margin: 0;
+      letter-spacing: -.01em; text-wrap: balance;
+    }
+    .attract-copy h1 em { font-style: normal; color: var(--bronze); font-weight: 400; }
+    .attract-copy p { margin: 0; font-size: clamp(18px, 1.8vw, 26px); color: rgba(255,255,255,.82); max-width: 40ch; }
+    .touch-cta {
+      margin-top: 10px; display: inline-flex; align-items: center; gap: 14px; background: var(--bronze); color: #fff;
+      font-weight: 700; font-size: clamp(20px, 2vw, 28px); padding: 20px 34px; border-radius: 999px;
+      box-shadow: 0 10px 40px rgba(175,149,114,.35);
+    }
+    .touch-cta .pulse { width: 14px; height: 14px; border-radius: 50%; background: #fff; animation: pulse 1.8s ease-out infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.8); } 100% { box-shadow: 0 0 0 18px rgba(255,255,255,0); } }
+
+    /* ---------- סרגל עליון ---------- */
+    .topbar {
+      flex: none; height: 84px; display: flex; align-items: center; gap: 16px; padding: 0 28px;
+      background: var(--surface); border-bottom: 1px solid var(--line);
+    }
+    .topbar .brand { display: flex; align-items: center; gap: 14px; }
+    .topbar .brand img { height: 46px; max-width: 180px; object-fit: contain; display: block; }
+    .topbar .brand .sep { width: 1px; height: 34px; background: var(--line); }
+    .topbar .spacer { flex: 1; }
+    .pill-btn {
+      height: 52px; padding: 0 22px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface);
+      font-weight: 700; font-size: 18px; display: inline-flex; align-items: center; gap: 10px;
+    }
+    .pill-btn:active { transform: scale(.97); }
+    .pill-btn svg { width: 22px; height: 22px; }
+
+    /* ---------- בחירת סוג ---------- */
+    .page { flex: 1; overflow-y: auto; padding: 36px 40px 48px; }
+    .page h2 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); margin: 0 0 6px; text-wrap: balance; }
+    .page .lead { margin: 0 0 28px; color: var(--muted); font-size: 20px; }
+    .families { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .family {
+      position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 3 / 4.2; background: #ccc; text-align: right;
+      box-shadow: 0 2px 0 rgba(0,0,0,.04);
+    }
+    .family img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .family:active img { transform: scale(1.04); }
+    .family .cap {
+      position: absolute; inset: auto 0 0 0; padding: 60px 22px 22px; color: #fff;
+      background: linear-gradient(180deg, transparent, rgba(15,18,20,.85));
+    }
+    .family .cap b { display: block; font-family: var(--display); font-weight: 500; font-size: clamp(26px, 2.3vw, 36px); }
+    .family .cap span { font-size: 17px; color: rgba(255,255,255,.85); }
+
+    /* ---------- רשימת דגמים ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
+    .chip {
+      height: 52px; padding: 0 22px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line);
+      font-weight: 600; font-size: 18px;
+    }
+    .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .models { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+    .model-card {
+      background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); padding: 14px 14px 18px;
+      display: flex; flex-direction: column; text-align: right; gap: 6px;
+    }
+    .model-card:active { transform: scale(.98); }
+    .model-card .pic { aspect-ratio: 5 / 7; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+    .model-card .pic img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .model-card b { font-size: 21px; font-weight: 700; line-height: 1.2; }
+    .model-card .code { font-size: 15px; color: var(--muted); letter-spacing: .04em; }
+    .model-card .from { margin-top: 4px; font-size: 16px; color: var(--bronze-deep); font-weight: 600; }
+    .model-card .from strong { font-family: var(--display); font-size: 24px; font-weight: 500; }
+
+    /* ---------- מעצב ---------- */
+    #design .body { flex: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 0; }
+    .stage { position: relative; background: var(--surface); display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line); }
+    .stage-tabs { position: absolute; top: 20px; right: 20px; z-index: 2; display: flex; gap: 6px; background: var(--ground); padding: 5px; border-radius: 999px; }
+    .stage-tabs button { height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 17px; color: var(--muted); }
+    .stage-tabs button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .stage-view { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 84px 28px 20px; position: relative; }
+    .stage-view img.render { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .stage-view img.photo { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+    .stage-view.photos { padding: 84px 20px 20px; }
+    .photo-nav { position: absolute; bottom: 36px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 16px; }
+    .photo-nav button { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.94); box-shadow: 0 2px 10px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center; }
+    .photo-nav button svg { width: 26px; height: 26px; }
+    .photo-nav span { background: rgba(20,24,26,.7); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 16px; }
+    .stage-tags { flex: none; display: flex; gap: 10px; flex-wrap: wrap; padding: 0 28px 24px; }
+    .tag { display: inline-flex; align-items: center; gap: 10px; background: var(--ground); border-radius: 999px; padding: 6px 16px 6px 6px; font-size: 16px; font-weight: 600; }
+    .tag img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #fff; }
+
+    .panel { display: flex; flex-direction: column; min-height: 0; }
+    .panel-scroll { flex: 1; overflow-y: auto; padding: 28px 32px 20px; display: flex; flex-direction: column; gap: 30px; }
+    .model-head .code { font-size: 16px; color: var(--muted); letter-spacing: .05em; font-weight: 600; }
+    .model-head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3vw, 46px); margin: 2px 0 0; line-height: 1.05; }
+    .model-head .cat { color: var(--bronze-deep); font-weight: 600; font-size: 17px; margin-top: 6px; }
+    .group h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: .06em; display: flex; justify-content: space-between; align-items: baseline; }
+    .group h3 span:last-child { color: var(--ink); letter-spacing: 0; font-size: 18px; }
+
+    /* עד 7 גוונים - כולם בשורה אחת */
+    .swatches { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+    .swatch { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; text-align: center; line-height: 1.15; }
+    .swatch .ring { width: 100%; max-width: 84px; aspect-ratio: 1; border-radius: 50%; padding: 4px; border: 2px solid transparent; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .swatch .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #f4f4f4; }
+    .swatch.on .ring { border-color: var(--bronze); box-shadow: none; }
+    .swatch.on { color: var(--bronze-deep); }
+
+    /* 13 זכוכיות: 7 + 6 בשורות מלאות */
+    .glasses { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+    .glass { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; text-align: center; }
+    .glass img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 3px solid transparent; background: #e9ecea; }
+    .glass.on img { border-color: var(--bronze); }
+    .glass.on { color: var(--bronze-deep); }
+
+    .dims { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .stepper { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+    .stepper label { display: block; font-size: 15px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .stepper .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .stepper button { width: var(--tap); height: var(--tap); border-radius: 16px; background: var(--ground); font-size: 34px; line-height: 1; font-weight: 400; display: flex; align-items: center; justify-content: center; }
+    .stepper button:active { background: var(--bronze-soft); }
+    .stepper button:disabled { opacity: .3; }
+    .stepper output { font-family: var(--display); font-size: 36px; font-weight: 500; }
+    .stepper output small { font-family: var(--body); font-size: 17px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+    .stepper .hint { font-size: 14px; color: var(--muted); margin-top: 4px; min-height: 1.2em; }
+
+    .toggle { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; text-align: right; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+    .toggle b { display: block; font-size: 19px; }
+    .toggle span { color: var(--muted); font-size: 15px; }
+    .switch { flex: none; width: 70px; height: 40px; border-radius: 999px; background: #cfd4d1; position: relative; transition: background .2s; }
+    .switch::after { content: ""; position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border-radius: 50%; background: #fff; transition: right .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+    .toggle.on .switch { background: var(--bronze); }
+    .toggle.on .switch::after { right: 34px; }
+
+    .pricebar { flex: none; border-top: 1px solid var(--line); background: var(--surface); padding: 18px 32px 22px; display: flex; align-items: center; gap: 20px; }
+    .pricebar .p { flex: 1; min-width: 0; }
+    .pricebar .label { font-size: 15px; color: var(--muted); font-weight: 600; }
+    .pricebar .amount { font-family: var(--display); font-size: clamp(38px, 3.6vw, 54px); font-weight: 500; line-height: 1.05; }
+    .pricebar .amount small { font-size: .55em; margin-right: 4px; }
+    .pricebar .install { font-size: 15px; color: var(--muted); }
+    .cta { height: 72px; padding: 0 32px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 21px; display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+    .cta:active { transform: scale(.97); }
+    .cta svg { width: 26px; height: 26px; }
+    .no-price .amount { font-size: 28px; }
+
+    /* ---------- חלונות ---------- */
+    .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(20,24,26,.6); padding: 24px; }
+    .modal.on { display: flex; }
+    .sheet { background: var(--surface); border-radius: 28px; width: min(980px, 100%); max-height: 100%; overflow: auto; padding: 34px; display: grid; grid-template-columns: 1fr auto; gap: 34px; align-items: start; }
+    .sheet h2 { font-family: var(--display); font-weight: 400; font-size: 40px; margin: 0 0 4px; }
+    .sheet .sub { color: var(--muted); margin: 0 0 20px; }
+    .spec { width: 100%; border-collapse: collapse; font-size: 19px; }
+    .spec td { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .spec td:first-child { color: var(--muted); width: 38%; }
+    .spec td:last-child { font-weight: 700; }
+    .qr-box { text-align: center; width: 280px; }
+    .qr-box #qr { background: #fff; padding: 14px; border-radius: 18px; border: 1px solid var(--line); display: inline-block; }
+    .qr-box #qr img, .qr-box #qr canvas { display: block; width: 230px; height: 230px; }
+    .qr-box p { margin: 14px 0 0; font-weight: 700; font-size: 19px; }
+    .qr-box span { color: var(--muted); font-size: 15px; }
+    .sheet-actions { grid-column: 1 / -1; display: flex; gap: 12px; justify-content: flex-start; }
+    .ghost { height: 64px; padding: 0 28px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 700; font-size: 19px; }
+
+    .idle-card { background: var(--surface); border-radius: 28px; padding: 40px 48px; text-align: center; max-width: 520px; }
+    .idle-card h2 { font-family: var(--display); font-weight: 400; font-size: 40px; margin: 0 0 8px; }
+    .idle-card p { color: var(--muted); margin: 0 0 24px; font-size: 20px; }
+    .idle-card .cta { margin: 0 auto; }
+
+    /* ---------- מסך לאורך (טאבלט עומד / מסך אנכי) ---------- */
+    @media (orientation: portrait), (max-width: 1000px) {
+      .families { grid-template-columns: repeat(2, 1fr); }
+      #design .body { grid-template-columns: 1fr; grid-template-rows: 42vh minmax(0, 1fr); }
+      .stage { border-left: 0; border-bottom: 1px solid var(--line); }
+      .stage-tags { display: none; }
+      .sheet { grid-template-columns: 1fr; }
+      .qr-box { width: auto; }
+    }
+    @media (max-width: 760px) {
+      .glasses { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .page { padding: 24px 18px 36px; }
+      .topbar { padding: 0 14px; }
+      .pricebar { padding: 14px 16px 18px; flex-wrap: wrap; }
+      .panel-scroll { padding: 22px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mosaic .col, .touch-cta .pulse { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. מסך פתיחה: רץ לבד עד שמישהו נוגע -->
+  <section id="attract" class="screen on" onclick="startSession()">
+    <div class="mosaic" id="mosaic"></div>
+    <div class="attract-shade"></div>
+    <div class="attract-copy">
+      <div class="attract-brand"><div class="logo-chip" id="attractLogos"></div></div>
+      <h1>המקלחון שלכם,<br /><em>בעיצוב שלכם.</em></h1>
+      <p>בוחרים דגם, גוון פרזול וזכוכית, ורואים את המחיר מיד.</p>
+      <span class="touch-cta"><span class="pulse"></span>געו במסך כדי להתחיל</span>
+    </div>
+  </section>
+
+  <!-- 2. בחירת סוג מקלחון -->
+  <section id="families" class="screen">
+    <header class="topbar">
+      <div class="brand" data-brand></div>
+      <div class="spacer"></div>
+      <button class="pill-btn" onclick="endSession()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        להתחלה
+      </button>
+    </header>
+    <div class="page">
+      <h2>איזה מקלחון מתאים לחדר שלכם?</h2>
+      <p class="lead">בחרו את סוג ההתקנה. תמיד אפשר לחזור ולהחליף.</p>
+      <div class="families" id="familyGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. דגמים בתוך הסוג -->
+  <section id="models" class="screen">
+    <header class="topbar">
+      <button class="pill-btn" onclick="show('families')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        חזרה
+      </button>
+      <div class="brand" data-brand></div>
+      <div class="spacer"></div>
+      <button class="pill-btn" onclick="endSession()">להתחלה</button>
+    </header>
+    <div class="page">
+      <h2 id="familyTitle"></h2>
+      <p class="lead" id="familyLead"></p>
+      <div class="chips" id="familyChips"></div>
+      <div class="models" id="modelGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. עיצוב הדגם -->
+  <section id="design" class="screen">
+    <header class="topbar">
+      <button class="pill-btn" onclick="show('models')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        כל הדגמים
+      </button>
+      <div class="brand" data-brand></div>
+      <div class="spacer"></div>
+      <button class="pill-btn" onclick="endSession()">להתחלה</button>
+    </header>
+    <div class="body">
+      <div class="stage">
+        <div class="stage-tabs">
+          <button id="tabRender" class="on" onclick="setStage('render')">הדמיה</button>
+          <button id="tabPhotos" onclick="setStage('photos')">תמונות מהשטח</button>
+        </div>
+        <div class="stage-view" id="stageView"></div>
+        <div class="stage-tags" id="stageTags"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-scroll" id="panelScroll">
+          <div class="model-head">
+            <div class="code" id="dCode"></div>
+            <h2 id="dName"></h2>
+            <div class="cat" id="dCat"></div>
+          </div>
+          <div class="group">
+            <h3><span>גוון פרזול</span><span id="colorName"></span></h3>
+            <div class="swatches" id="swatches"></div>
+          </div>
+          <div class="group">
+            <h3><span>זכוכית</span><span id="glassName"></span></h3>
+            <div class="glasses" id="glasses"></div>
+          </div>
+          <div class="group">
+            <h3><span>מידות</span><span></span></h3>
+            <div class="dims" id="dims"></div>
+          </div>
+          <div class="group">
+            <button class="toggle" id="nanoToggle" onclick="toggleNano()">
+              <div><b>ציפוי ננו לזכוכית</b><span>דוחה מים ואבנית, קל יותר לניקוי</span><span id="nanoDelta" class="num"></span></div>
+              <span class="switch"></span>
+            </button>
+          </div>
+        </div>
+        <div class="pricebar" id="pricebar">
+          <div class="p">
+            <div class="label" id="priceLabel">מחיר מחירון (לא כולל מע״מ)</div>
+            <div class="amount num" id="priceAmount"></div>
+            <div class="install" id="installLine"></div>
+          </div>
+          <button class="cta" onclick="openSummary()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg>
+            שמרו לטלפון
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- סיכום + QR -->
+  <div class="modal" id="summaryModal" onclick="if (event.target === this) closeSummary()">
+    <div class="sheet">
+      <div>
+        <h2 id="sumTitle"></h2>
+        <p class="sub">הראו את המסך הזה למוכר, או סרקו כדי לשמור בטלפון.</p>
+        <table class="spec num"><tbody id="sumSpec"></tbody></table>
+      </div>
+      <div class="qr-box">
+        <div id="qr"></div>
+        <p>סרקו עם מצלמת הטלפון</p>
+        <span>העיצוב והמחיר יישמרו אצלכם</span>
+      </div>
+      <div class="sheet-actions">
+        <button class="cta" onclick="closeSummary()">חזרה לעיצוב</button>
+        <button class="ghost" onclick="endSession()">סיימתי</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- עדיין כאן? -->
+  <div class="modal" id="idleModal" onclick="stillHere()">
+    <div class="idle-card">
+      <h2>עדיין כאן?</h2>
+      <p>המסך יחזור להתחלה בעוד <b class="num" id="idleCount">15</b> שניות</p>
+      <button class="cta">אני כאן, להמשיך</button>
+    </div>
+  </div>
+
+  <script src="../shared/catalog-data.js?v=1"></script>
+  <script src="./gallery.js?v=1"></script>
+  <script src="./kiosk.js?v=1"></script>
+</body>
+</html>
