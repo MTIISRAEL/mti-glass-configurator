@@ -168,8 +168,8 @@
     .group h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: .06em; display: flex; justify-content: space-between; align-items: baseline; }
     .group h3 span:last-child { color: var(--ink); letter-spacing: 0; font-size: 18px; }
 
-    /* עד 7 גוונים - כולם בשורה אחת */
-    .swatches { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+    /* כל הגוונים של הדגם בשורה אחת (מספר העמודות נקבע ב-kiosk.js) */
+    .swatches { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
     .swatch { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; text-align: center; line-height: 1.15; }
     .swatch .ring { width: 100%; max-width: 84px; aspect-ratio: 1; border-radius: 50%; padding: 4px; border: 2px solid transparent; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
     .swatch .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #f4f4f4; }
@@ -399,8 +399,8 @@
     </div>
   </div>
 
-  <script src="../shared/catalog-data.js?v=1"></script>
+  <script src="../shared/catalog-data.js?v=2"></script>
   <script src="./gallery.js?v=1"></script>
-  <script src="./kiosk.js?v=1"></script>
+  <script src="./kiosk.js?v=2"></script>
 </body>
 </html>

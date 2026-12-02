@@ -216,6 +216,8 @@ function openModel(id) {
 function renderSwatches() {
   const m = state.model;
   const colors = CATALOG_DATA.colors.filter(c => showerColorAllowed(m, c));
+  // שורה אחת: מספר העמודות כמספר הגוונים (לפחות 5, כדי שגוון בודד לא יתנפח)
+  $('swatches').style.gridTemplateColumns = `repeat(${Math.max(colors.length, 5)}, minmax(0, 1fr))`;
   $('swatches').innerHTML = colors.map(c => {
     const idx = CATALOG_DATA.colors.indexOf(c);
     return `
