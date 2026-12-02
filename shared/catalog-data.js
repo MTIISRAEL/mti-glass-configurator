@@ -98,9 +98,9 @@ const CATALOG_DATA = {
     { name: "ניקל", mult: 1.0, file: "ניקל.jpg" },
     { name: "ניקל מוברש", mult: 1.2, file: "ניקל מוברש.jpg" },
     { name: "שחור", mult: 1.2, file: "שחור.jpg" },
-    { name: "ברונזה אדומה", mult: 1.35, file: "ברונזה אדומה.jpg" },
-    { name: "זהב מוברש", mult: 1.35, file: "זהב מוברש.jpg" },
     { name: "גרפיט", mult: 1.35, file: "גרפיט.jpg" },
+    { name: "זהב מוברש", mult: 1.35, file: "זהב מוברש.jpg" },
+    { name: "ברונזה אדומה", mult: 1.35, file: "ברונזה אדומה.jpg" },
     // cats = הקטגוריות שבהן הגוון זמין (בלי cats = בכל הקטגוריות)
     { name: "קפה", mult: 1.35, file: "קפה.jpg", cats: ["front", "corner", "bath_partial", "bath_full_front", "bath_full_corner", "slide_pipe_front"] },
     { name: "לבן", mult: 1.35, file: "לבן.jpg", cats: ["front", "corner", "bath_partial", "bath_full_front", "bath_full_corner", "slide_pipe_front"] }
