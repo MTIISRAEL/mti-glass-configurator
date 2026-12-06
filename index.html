@@ -45,6 +45,18 @@
     }
     .customer-field::placeholder { color: #94a3b8; }
     .customer-field:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px #dbeafe; background: #fff; }
+    /* לשוניות ראשיות - סגנון קלאסי עם קו תחתון */
+    .main-tab {
+      padding: 0.85rem 1rem 0.8rem; margin-bottom: -1px; white-space: nowrap; cursor: pointer;
+      font-weight: 700; font-size: 1rem; color: #64748b;
+      border-bottom: 3px solid transparent; transition: color .15s, border-color .15s;
+      flex: 1 1 0; text-align: center;
+    }
+    @media (min-width: 640px) { .main-tab { flex: 0 0 auto; } }
+    @media (min-width: 768px) { .main-tab { font-size: 1.125rem; padding: 1rem 1.4rem 0.95rem; } }
+    .main-tab:hover { color: #1e293b; border-bottom-color: #cbd5e1; }
+    .main-tab.is-active { color: #8C7454; border-bottom-color: #AF9572; }
+    .main-tab:focus-visible { outline: 2px solid #AF9572; outline-offset: -2px; border-radius: 6px 6px 0 0; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
@@ -117,23 +129,19 @@
 
   <!-- ניווט ראשי מתחת לבאנר: 3 לשוניות וחיפוש בכל הקטלוג -->
   <nav class="max-w-[1600px] w-full mx-auto px-4 md:px-8 pt-6 md:pt-8 relative z-30" aria-label="קטגוריות וחיפוש">
-    <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-3 md:p-4 flex flex-col lg:flex-row lg:items-end gap-3 lg:gap-6">
-      <div class="w-full overflow-x-auto lg:w-auto lg:overflow-visible lg:shrink-0 -mx-1 px-1">
-        <div class="flex items-center justify-start gap-2 py-0.5 w-max lg:w-auto">
-          <button id="tabBtnShowers" onclick="switchMainTab('showers')" class="px-4 md:px-5 py-2.5 font-bold text-sm md:text-base bg-[#AF9572] text-white border border-[#AF9572] rounded-xl shadow-sm transition flex items-center gap-2 whitespace-nowrap cursor-pointer">
-            <span>🚿</span><span>מקלחונים ומחיצות</span>
-          </button>
-          <button id="tabBtnBaths" onclick="switchMainTab('baths')" class="px-4 md:px-5 py-2.5 font-bold text-sm md:text-base bg-white text-slate-700 border border-slate-200 hover:border-[#AF9572] hover:text-[#8C7454] rounded-xl transition flex items-center gap-2 whitespace-nowrap cursor-pointer">
-            <span>🛁</span><span>אמבטיות וג'קוזי</span>
-          </button>
-          <button id="tabBtnTrays" onclick="switchMainTab('trays')" class="px-4 md:px-5 py-2.5 font-bold text-sm md:text-base bg-white text-slate-700 border border-slate-200 hover:border-[#AF9572] hover:text-[#8C7454] rounded-xl transition flex items-center gap-2 whitespace-nowrap cursor-pointer">
-            <span>◽</span><span>אגניות למקלחון</span>
-          </button>
+    <!-- לשוניות קלאסיות: הלשונית הפעילה מסומנת בקו תחתון בגוון המותג, על קו הבסיס של הכרטיס -->
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 px-4 md:px-6 pt-4 md:pt-5 flex flex-col lg:flex-row lg:items-end gap-x-8 gap-y-3">
+      <div class="order-last lg:order-none w-full lg:w-auto lg:shrink-0">
+        <!-- בטלפון: שלוש לשוניות שוות ברוחב עם שם קצר, כדי שייכנסו בלי גלילה -->
+        <div class="flex items-end gap-0 sm:gap-1 md:gap-2" role="tablist">
+          <button id="tabBtnShowers" role="tab" onclick="switchMainTab('showers')" class="main-tab is-active"><span class="sm:hidden">מקלחונים</span><span class="hidden sm:inline">מקלחונים ומחיצות</span></button>
+          <button id="tabBtnBaths" role="tab" onclick="switchMainTab('baths')" class="main-tab"><span class="sm:hidden">אמבטיות</span><span class="hidden sm:inline">אמבטיות וג'קוזי</span></button>
+          <button id="tabBtnTrays" role="tab" onclick="switchMainTab('trays')" class="main-tab"><span class="sm:hidden">אגניות</span><span class="hidden sm:inline">אגניות למקלחון</span></button>
         </div>
       </div>
 
       <!-- חיפוש אחד לכל הדגמים: מקלחונים, אמבטיות ואגניות -->
-      <div id="modelSearch" class="model-search relative w-full lg:flex-1 lg:max-w-2xl lg:mr-auto"></div>
+      <div id="modelSearch" class="model-search relative w-full lg:flex-1 lg:max-w-2xl lg:mr-auto lg:pb-4"></div>
     </div>
   </nav>
 
@@ -1176,13 +1184,9 @@
         const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
         const content = document.getElementById(`tabContent${t.charAt(0).toUpperCase() + t.slice(1)}`);
         
-        if (t === tab) {
-          btn.className = "px-4 md:px-5 py-2.5 font-bold text-sm md:text-base bg-[#AF9572] text-white border border-[#AF9572] rounded-xl shadow-sm transition flex items-center gap-2 whitespace-nowrap cursor-pointer";
-          content.classList.remove('hidden');
-        } else {
-          btn.className = "px-4 md:px-5 py-2.5 font-bold text-sm md:text-base bg-white text-slate-700 border border-slate-200 hover:border-[#AF9572] hover:text-[#8C7454] rounded-xl transition flex items-center gap-2 whitespace-nowrap cursor-pointer";
-          content.classList.add('hidden');
-        }
+        btn.classList.toggle('is-active', t === tab);
+        btn.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+        content.classList.toggle('hidden', t !== tab);
       });
     }
 
