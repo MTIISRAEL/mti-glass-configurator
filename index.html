@@ -99,10 +99,6 @@
           </svg>
           <span>איפוס</span>
         </button>
-
-        <span id="storeHeaderBadge" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-50 text-blue-700 text-sm font-bold rounded-full border border-blue-200">
-          פורטל מכירות רשמי
-        </span>
       </div>
     </div>
 
@@ -1140,7 +1136,6 @@
 
           document.getElementById('headerTitleText').innerText = `פורטל קטלוג והזמנות - ${activeStore.name}`;
           document.title = `פורטל הזמנות - ${activeStore.name}`;
-          document.getElementById('storeHeaderBadge').innerText = `פורטל רשמי - ${activeStore.name}`;
         }
       } catch (err) {
         console.warn('Store check skipped:', err);
