@@ -58,6 +58,16 @@
     .main-tab:hover { color: #1e293b; border-bottom-color: #cbd5e1; }
     .main-tab.is-active { color: #8C7454; border-bottom-color: #AF9572; }
     .main-tab:focus-visible { outline: 2px solid #AF9572; outline-offset: -2px; border-radius: 6px 6px 0 0; }
+
+    /* תפריט הלשוניות והחיפוש נשאר צמוד מתחת לכותרת בגלילה.
+       --hdr-h ו--nav-h מתעדכנים ב-JS לפי הגובה האמיתי */
+    #mainNav { position: sticky; top: var(--hdr-h, 72px); }
+    #mainNav.is-stuck { padding-top: .5rem; padding-bottom: .5rem; }
+    #mainNav.is-stuck .nav-card { box-shadow: 0 6px 18px -8px rgba(15, 23, 42, .18); }
+    #mainNav.is-stuck .model-search label { display: none; }
+    @media (min-width: 1024px) { #mainNav.is-stuck .nav-card { padding-top: .5rem; padding-bottom: .5rem; } }
+    #mainNav .search-results { max-height: calc(100vh - var(--hdr-h, 72px) - var(--nav-h, 140px) - 16px); }
+    .under-nav { top: calc(var(--hdr-h, 72px) + var(--nav-h, 0px) + 16px); }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
@@ -129,9 +139,10 @@
   </div>
 
   <!-- ניווט ראשי מתחת לבאנר: 3 לשוניות וחיפוש בכל הקטלוג -->
-  <nav class="max-w-[1600px] w-full mx-auto px-4 md:px-8 pt-6 md:pt-8 relative z-30" aria-label="קטגוריות וחיפוש">
+  <nav id="mainNav" class="bg-slate-50 w-full pt-6 md:pt-8 z-40" aria-label="קטגוריות וחיפוש">
+   <div class="max-w-[1600px] w-full mx-auto px-4 md:px-8">
     <!-- לשוניות קלאסיות: הלשונית הפעילה מסומנת בקו תחתון בגוון המותג, על קו הבסיס של הכרטיס -->
-    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 px-4 md:px-6 pt-4 md:pt-5 lg:pb-5 flex flex-col lg:flex-row lg:items-center gap-x-8 gap-y-3">
+    <div class="nav-card bg-white rounded-3xl shadow-sm border border-slate-200 px-4 md:px-6 pt-4 md:pt-5 lg:pb-5 flex flex-col lg:flex-row lg:items-center gap-x-8 gap-y-3">
       <div class="order-last lg:order-none w-full lg:w-auto lg:shrink-0">
         <!-- שתי לשוניות. האגניות נמצאות בתוך לשונית האמבטיות -->
         <div class="flex items-end gap-0 sm:gap-1 md:gap-2" role="tablist">
@@ -143,6 +154,7 @@
       <!-- חיפוש אחד לכל הדגמים: מקלחונים, אמבטיות ואגניות -->
       <div id="modelSearch" class="model-search relative w-full lg:flex-1 lg:max-w-2xl lg:mr-auto"></div>
     </div>
+   </div>
   </nav>
 
   <!-- לשונית 1: מקלחונים -->
@@ -329,7 +341,7 @@
     </section>
 
     <!-- פנל תצוגה מקלחונים -->
-    <section id="showerPreviewHome" class="lg:col-span-5 flex flex-col gap-6 sticky top-24">
+    <section id="showerPreviewHome" class="lg:col-span-5 flex flex-col gap-6 sticky under-nav">
       <div id="showerPreviewCard" class="bg-white p-4 md:p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center">
         <div class="w-full flex justify-between items-center mb-4">
           <div id="previewTabs" class="inline-flex rounded-xl border border-slate-200 overflow-hidden">
@@ -746,7 +758,7 @@
     </section>
 
     <!-- פנל תצוגה אמבטיות -->
-    <section id="bathPreviewHome" class="lg:col-span-5 flex flex-col gap-6 sticky top-24">
+    <section id="bathPreviewHome" class="lg:col-span-5 flex flex-col gap-6 sticky under-nav">
       <div id="bathPreviewCard" class="bg-white p-4 md:p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center">
         <div class="w-full flex justify-between items-center mb-4">
           <span class="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-wider">תצוגת מפרט</span>
@@ -886,7 +898,7 @@
     </section>
 
     <!-- פנל תצוגה אגניות -->
-    <section id="trayPreviewHome" class="lg:col-span-5 flex flex-col gap-6 sticky top-24">
+    <section id="trayPreviewHome" class="lg:col-span-5 flex flex-col gap-6 sticky under-nav">
       <div id="trayPreviewCard" class="bg-white p-4 md:p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center">
         <div class="w-full flex justify-between items-center mb-4">
           <span class="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-wider">תצוגת אגנית</span>
@@ -3977,12 +3989,41 @@
       return true;
     }
 
+    // ==========================================
+    // תפריט צמוד: הלשוניות והחיפוש נשארים מתחת לכותרת בזמן גלילה
+    // ==========================================
+    const stickyOffset = () => {
+      const header = document.querySelector('header');
+      const nav = document.getElementById('mainNav');
+      return (header ? header.offsetHeight : 64) + (nav ? nav.offsetHeight : 0);
+    };
+    (function initStickyNav() {
+      const header = document.querySelector('header');
+      const nav = document.getElementById('mainNav');
+      if (!header || !nav) return;
+      const root = document.documentElement.style;
+      const measure = () => {
+        root.setProperty('--hdr-h', header.offsetHeight + 'px');
+        root.setProperty('--nav-h', nav.offsetHeight + 'px');
+      };
+      const checkStuck = () => {
+        const stuck = window.scrollY > 0 && nav.getBoundingClientRect().top <= header.offsetHeight + 1;
+        if (stuck !== nav.classList.contains('is-stuck')) { nav.classList.toggle('is-stuck', stuck); measure(); }
+      };
+      measure(); checkStuck();
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(measure);
+        ro.observe(header, { box: 'border-box' }); ro.observe(nav, { box: 'border-box' });
+      }
+      window.addEventListener('resize', measure);
+      window.addEventListener('scroll', checkStuck, { passive: true });
+    })();
+
     function scrollToPreviewCard() {
       const panel = PREVIEW_PANELS[activeMainTab];
       const card = panel && document.getElementById(panel.card);
       if (!card) return;
-      const header = document.querySelector('header');
-      const top = window.scrollY + card.getBoundingClientRect().top - (header ? header.offsetHeight : 64) - 12;
+      const top = window.scrollY + card.getBoundingClientRect().top - stickyOffset() - 12;
       window.scrollTo({ top, behavior: 'smooth' });
     }
 
@@ -4043,8 +4084,7 @@
 
     function scrollToStep(el) {
       if (!el) return;
-      const header = document.querySelector('header');
-      const top = window.scrollY + el.getBoundingClientRect().top - (header ? header.offsetHeight : 64) - 12;
+      const top = window.scrollY + el.getBoundingClientRect().top - stickyOffset() - 12;
       window.scrollTo({ top, behavior: 'smooth' });
     }
 
