@@ -801,10 +801,7 @@
             <span id="bathInstallPrice" class="text-base font-extrabold">--</span>
           </div>
           <p id="bathInstallNote" class="text-xs text-slate-500 font-medium leading-relaxed">עלות ההתקנה תחושב לאחר בחירת הדגם והמערכת.</p>
-          <div id="bathTotalRow" class="hidden pt-2.5 mt-1 border-t border-slate-200 flex items-center justify-between">
-            <span class="text-sm font-bold text-slate-700">סה״כ כולל התקנה:</span>
-            <span id="bathTotalPrice" class="text-lg md:text-xl font-extrabold text-blue-600">--</span>
-          </div>
+          <!-- ההתקנה היא שורה נפרדת ולא מתווספת למחיר (אין עליה הנחה כמו על המוצר) -->
         </div>
 
         <p class="text-[11px] text-slate-400 font-medium leading-relaxed -mt-1">🚚 הובלה ואספקה בתיאום הסניף. ההתקנה תבוצע ע״י שרברב מוסמך בהתאם להוראות ההתקנה של MTI.</p>
@@ -3153,14 +3150,12 @@
       const downloadBtn = document.getElementById('downloadBathPdfBtn');
       const installPrice = document.getElementById('bathInstallPrice');
       const installNote = document.getElementById('bathInstallNote');
-      const totalRow = document.getElementById('bathTotalRow');
 
       if (!selectedFreeModel) {
         priceDisplay.innerText = 'יש לבחור דגם';
         priceDisplay.className = "text-xl md:text-2xl font-extrabold text-slate-400 mt-1 transition-all duration-200";
         installPrice.innerText = '--';
         installNote.innerText = 'עלות ההתקנה תחושב לאחר בחירת הדגם.';
-        totalRow.classList.add('hidden');
         downloadBtn.disabled = true;
         downloadBtn.className = "w-full py-4 bg-slate-100 cursor-not-allowed text-slate-400 font-extrabold rounded-2xl flex items-center justify-center gap-2 border border-slate-200 transition-all text-sm md:text-base";
         try { updateMiniPreview(); } catch (e) {}
@@ -3178,8 +3173,6 @@
       installNote.innerText = oversize
         ? `דגם במידות גדולות מ-${BATH_OVERSIZE_CM}/${BATH_OVERSIZE_CM}`
         : 'אמבטיה פרי סטנדינג';
-      document.getElementById('bathTotalPrice').innerText = (total + install).toLocaleString() + ' ₪';
-      totalRow.classList.remove('hidden');
 
       downloadBtn.disabled = false;
       downloadBtn.className = "w-full py-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-extrabold rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 transition-all cursor-pointer text-sm md:text-base";
@@ -3311,7 +3304,6 @@
         downloadBtn.className = "w-full py-4 bg-slate-100 cursor-not-allowed text-slate-400 font-extrabold rounded-2xl flex items-center justify-center gap-2 border border-slate-200 transition-all text-sm md:text-base";
         document.getElementById('bathInstallPrice').innerText = '--';
         document.getElementById('bathInstallNote').innerText = 'עלות ההתקנה תחושב לאחר בחירת הדגם והמערכת.';
-        document.getElementById('bathTotalRow').classList.add('hidden');
         return;
       }
 
@@ -3354,8 +3346,6 @@
       const install = getBathInstall(bath, isJacuzzi);
       document.getElementById('bathInstallPrice').innerText = install.price.toLocaleString() + ' ₪';
       document.getElementById('bathInstallNote').innerText = install.reason;
-      document.getElementById('bathTotalPrice').innerText = (total + install.price).toLocaleString() + ' ₪';
-      document.getElementById('bathTotalRow').classList.remove('hidden');
 
       downloadBtn.disabled = false;
       downloadBtn.className = "w-full py-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-extrabold rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 transition-all cursor-pointer text-sm md:text-base";
@@ -3389,8 +3379,7 @@
       document.getElementById('pdfExtraPriceVal').innerText = toNbsp(`${install} - אמבטיה פרי סטנדינג`);
       document.getElementById('pdfInstallNote').innerText = toNbsp('הובלה ואספקה בתיאום סניף. ההתקנה תבוצע ע״י שרברב מוסמך בהתאם להוראות ההתקנה של MTI.');
       document.getElementById('pdfFinalPrice').innerText = toNbsp(document.getElementById('finalBathPriceDisplay').innerText);
-      document.getElementById('pdfTotalWithInstall').innerText =
-        toNbsp(`סה״כ כולל התקנה: ${document.getElementById('bathTotalPrice').innerText}`);
+      document.getElementById('pdfTotalWithInstall').innerText = '';
 
       const row = (label, value, shaded) => `
         <tr style="background-color: ${shaded ? '#f8fafc' : '#ffffff'}; border-bottom: 1px solid #e2e8f0;">
@@ -3514,14 +3503,13 @@
       }
 
       const install = getBathInstall(bath, selectedBathSystem !== 'body');
-      const totalWithInstall = document.getElementById('bathTotalPrice').innerText;
 
       document.getElementById('pdfSectionHeader').innerText = toNbsp('מפרט טכני של האמבטיה והמערכת');
       document.getElementById('pdfExtraPriceLabel').innerText = toNbsp('התקנה מקצועית: ');
       document.getElementById('pdfExtraPriceVal').innerText = toNbsp(`${install.price.toLocaleString()} ₪ - ${install.reason}`);
       document.getElementById('pdfInstallNote').innerText = toNbsp('הובלה ואספקה בתיאום סניף. ההתקנה תבוצע ע״י שרברב מוסמך בהתאם להוראות ההתקנה של MTI.');
       document.getElementById('pdfFinalPrice').innerText = toNbsp(finalPrice);
-      document.getElementById('pdfTotalWithInstall').innerText = toNbsp(`סה״כ כולל התקנה: ${totalWithInstall}`);
+      document.getElementById('pdfTotalWithInstall').innerText = '';
 
       const specsBody = document.getElementById('pdfSpecsBody');
       specsBody.innerHTML = `
