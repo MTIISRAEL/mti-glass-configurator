@@ -1,0 +1,5 @@
+# the built app and the signing key never go into git (the site is public)
+*.apk
+*.idsig
+*.keystore
+signing.txt
